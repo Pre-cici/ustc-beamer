@@ -20,3 +20,4 @@ build/
 *.fls
 *.vrb
 *.xdv
+assets/*
