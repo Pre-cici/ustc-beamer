@@ -21,3 +21,4 @@ build/
 *.vrb
 *.xdv
 assets/*
+!src/USTC/*.pdf
