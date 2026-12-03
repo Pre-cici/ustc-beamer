@@ -22,3 +22,4 @@ build/
 *.xdv
 assets/*
 !src/USTC/*.pdf
+!examples/images/*.pdf

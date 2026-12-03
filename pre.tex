@@ -1,232 +1,471 @@
+%! TeX program = xelatex
+% 从仓库根目录编译：latexmk -norc -xelatex -outdir=build/en pre.tex
+% 在 PDF 中选一页，再按页标题搜索本文，复制对应的 frame 或页面命令。
 \documentclass{beamer}
-% === collegebeamer.sty options 可用选项 ===
-%
-% --- University/Institute Options 大学/机构 ---
-% [polyu]  % 香港理工大学（PolyU）
-% [swu]    % 西南大学（SWU）
-% [szu]    % 深圳大学（SZU）
-% [hit]    % 哈尔滨工业大学（HIT）
-% [zafu]   % 浙江农林大学（ZAFU）
-% [nwpu]   % 西北工业大学（NWPU）
-% [cqu]    % 重庆大学（CQU）
-% [heu]    % 哈尔滨工程大学（HEU）
-% [dgut]   % 东莞理工学院（DGUT）
-% [zjut]   % 浙江工业大学（ZJUT）
-% [ouc]    % 中国海洋大学（OUC）
-% [saes]   % 深圳环境科学院（SAES）
-% [bjtu]   % 北京交通大学（BJTU）
-% [xmu]    % 厦门大学（XMU）
-% [zzu]    % 郑州大学(ZZU)
-% [tnu]    % 天津师范大学（TNU）
-% [thu]    % 清华大学 (THU)
-% [cityu]  % 香港城市大学（CityUHK）
-% [shanghaitech] % 上海科技大学(ShanghaiTech)
-% [njau]   % 南京农业大学 (NJAU)
-% [hust]   % 华中科技大学（HUST）
-% [whu]    % 武汉大学 (WHU)
-% [scnu]   % 华南师范大学 (SCNU)
-% [bjut]   % 北京工业大学（BJUT）
-% [zuel]   % 中南财经政法大学 (ZUEL)
-% [ustc]   % 中国科学技术大学 (USTC)
-% 
-% [en]     % English, pls compile with pdfLaTeX 英语，请使用 pdfLaTeX 编译
-% [zh]     % Chinese, automatically loads xeCJK and Chinese fonts, pls compile with XeLaTeX 中文，自动加载 xeCJK 包和中文字体，请使用 XeLaTeX 编译
-%
-% --- Example Usage ---
-\usepackage[ustc,en]{collegebeamer}
 
-% metadata
-\title{University of Science and Technology of China Beamer Template}
-\subtitle{Using \LaTeX\ to prepare slides}
-\author{Your Name}
-\date{Updated 3 November 2026}
+\usepackage[en,compact]{ustc}
 
-% document body
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+
+\title{USTC Beamer}
+\subtitle{A guide to slides, layouts and theme commands}
+\author{\href{mailto:your.name@ustc.edu.cn}{Your Name}}
+\institute{University of Science and Technology of China}
+\date{Written on \today}
+
 \begin{document}
-
 \maketitle
-
-\begin{frame}
-    This template is a secondary creation of \bhref{https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx}{SINTEF Presentation} template from \bhref{mailto:federico.zenith@sintef.no}{Federico Zenith} \vspace{\baselineskip}
-
-    Following is a brief introduction written by \bhref{mailto:federico.zenith@sintef.no}{Federico Zenith} about how to use \LaTeX\ and beamer to prepare slides. All rights reserved by him\vspace{\baselineskip}
-
-    This template is released under the \bhref{https://creativecommons.org/licenses/by/4.0/legalcode}{Creative Commons CC BY 4.0 license}
-\end{frame}
 
 \section{Introduction}
 
-\begin{frame}{Beamer for SINTEF slides}
-    \begin{itemize}
-        \item We assume you can use \LaTeX; if you cannot, \bhref{http://en.wikibooks.org/wiki/LaTeX/}{you can learn it here}
-        \item Beamer is one of the most popular and powerful document classes for presentations in \LaTeX
-        \item Beamer has also a detailed \bhref{http://www.ctan.org/tex-archive/macros/latex/contrib/beamer/doc/beameruserguide.pdf}{user manual}
-        \item Here we will present only the most basic features to get you up to speed
-    \end{itemize}
+\begin{frame}{Beamer for USTC slides}
+  \begin{itemize}
+    \item We assume you can use \LaTeX; if you cannot,
+      \hrefcol{http://en.wikibooks.org/wiki/LaTeX/}{you can learn it here}
+    \item Beamer is one of the most popular and powerful document classes for
+      presentations in \LaTeX
+    \item Beamer has also a detailed
+      \hrefcol{http://www.ctan.org/tex-archive/macros/latex/contrib/beamer/doc/beameruserguide.pdf}{user manual}
+    \item Here we will present only the most basic features to get you up to speed
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Beamer vs. PowerPoint}
-    Compared to PowerPoint, using \LaTeX\ is better because:
-    \begin{itemize}
-        \item It is not What-You-See-Is-What-You-Get, but
-        What-You-\emph{Mean}-Is-What-You-Get:\\
-        you write the content, the computer does the typesetting
-        \item Produces a \texttt{pdf}: no problems with fonts, formulas, program versions
-        \item Easier to keep consistent style, fonts, highlighting, etc.
-        \item Math typesetting in \TeX\ is the best:
-        \begin{equation*}
-            \mathrm{i}\,\hslash\frac{\partial}{\partial t} \Psi(\mathbf{r},t) =
-            -\frac{\hslash^2}{2\,m}\nabla^2\Psi(\mathbf{r},t)
-            + V(\mathbf{r})\Psi(\mathbf{r},t)
-        \end{equation*}
-    \end{itemize}
+  Compared to PowerPoint, using \LaTeX\ is better because:
+  \begin{itemize}
+    \item It is not What-You-See-Is-What-You-Get, but
+      What-You-\emph{Mean}-Is-What-You-Get:\\
+      you write the content, the computer does the typesetting
+    \item Produces a \texttt{pdf}: no problems with fonts, formulas, program versions
+    \item Easier to keep consistent style, fonts, highlighting, etc.
+    \item Math typesetting in \TeX\ is the best:
+      \begin{equation*}
+        \mathrm{i}\,\hslash\frac{\partial}{\partial t} \Psi(\mathbf{r},t) =
+        -\frac{\hslash^2}{2\,m}\nabla^2\Psi(\mathbf{r},t)
+        + V(\mathbf{r})\Psi(\mathbf{r},t)
+      \end{equation*}
+  \end{itemize}
 \end{frame}
 
 \section{Editing}
 
-\begin{frame}[fragile]{Selecting the Class}
-    After the last update to the graphic profile, the \texttt{sintef} theme for
-    Beamer has been updated into a full-fledged class.
-    To start working with \texttt{sintefbeamer}, start a \LaTeX\ document with the preamble:
-    \begin{block}{Minimum Beamer Document}
-        \begin{lstlisting}[language=TeX]
-\documentclass{beamer}
-\begin{document}
-
-\begin{frame}{Hello, world!}
-    % contents
-\end {frame}
-
-\end{document}\end{lstlisting}
-    \end{block}
+\begin{frame}[fragile]{Getting Started}
+  \framesubtitle{Selecting the USTC Theme}
+  To start working with \texttt{ustc.sty}, start a \LaTeX\ document with the
+  preamble:
+  \begin{block}{Minimum USTC Beamer Document}
+    \verb|\documentclass{beamer}|\\
+    \verb|\usepackage[en]{ustc}|\\
+    \verb|\begin{document}|\\
+    \verb|\begin{frame}{Hello, world!}|\\
+    \verb|\end{frame}|\\
+    \verb|\end{document}|\\
+  \end{block}
 \end{frame}
 
 \begin{frame}[fragile]{Title page}
-    To set a typical title page, you call some commands in the preamble:
-    \begin{block}{The Commands for the Title Page}
-        \begin{lstlisting}[language=TeX]
+  To set a typical title page, you call some commands in the preamble:
+  \begin{block}{The Commands for the Title Page}
+    \begin{verbatim}
 \title{Sample Title}
 \subtitle{Sample subtitle}
 \author{First Author, Second Author}
-\date{Defaults to today's}\end{lstlisting}
-    \end{block}
-    You can then write out the title page with \verb|\maketitle|.
+\date{\today} % Also conference name &c.
+    \end{verbatim}
+  \end{block}
+  You can then write out the title page with \verb|\maketitle|.
 
-    You can set a different background image than the default one with the \verb|\titlebackground| command, set before \verb|\maketitle|.
+  To set a title image in the right half of the title page, use the
+  \verb|\titleimage| command before \verb|\maketitle|; its only argument is
+  the name (or path) of a graphic file.
 
-    In the \texttt{backgrounds} folder, you can find a lot of standard backgrounds for SINTEF presentation title pages.
+  If you use the \textbf{starred version} \verb|\titleimage*|, the image
+  will be set as background.
+
+  Without \verb|\titleimage|, the cover uses the default USTC background.
 \end{frame}
 
 \begin{frame}[fragile]{Writing a Simple Slide}
-    \framesubtitle{It's really easy!}
-    \begin{itemize}[<+->]
-        \item A typical slide has bulleted lists
-        \item These can be uncovered in sequence
-    \end{itemize}
-    \begin{block}{Code for a Page with an Itemised List}<+->
-        \begin{lstlisting}[language=TeX]
-\begin{frame}
-    \frametitle{Writing a Simple Slide}
-    \framesubtitle{It's really easy!}
-    \begin{itemize}[<+->]
-        \item A typical slide has bulleted lists
-        \item These can be uncovered in sequence
-    \end{itemize}
-\end{frame}\end{lstlisting}
-    \end{block}
+  \framesubtitle{It's really easy!}
+  \begin{itemize}[<+->]
+    \item A typical slide has bulleted lists
+    \item These can be uncovered in sequence
+  \end{itemize}
+  \begin{block}{Code for a Page with an Itemised List}<+->
+    \begin{lstlisting}[language=TeX]
+\begin{frame}[fragile]{Writing a Simple Slide}
+  \framesubtitle{It's really easy!}
+  \begin{itemize}[<+->]
+    \item A typical slide has bulleted lists
+    \item These can be uncovered in sequence
+  \end{itemize}
+\end {frame}
+    \end{lstlisting}
+  \end{block}
 \end{frame}
 
-\begin{frame}[fragile]{Adding images}
-    Adding images works like in normal \LaTeX:
-    \begin{columns}
-        \begin{column}{0.7\textwidth}
-            \begin{block}{Code for Adding Images}
-                \begin{lstlisting}[language=TeX]
+\themecolor{blue}
+\begin{frame}[fragile]{Changing Slide Style}
+  \begin{itemize}
+    \item You can select the white or blue \textbf{slide style} at any point in the
+      presentation with \verb|\themecolor{blue}| or \verb|\themecolor{white}|
+    \item Just because you can, does not mean that you \emph{should}
+    \item Set one in the preamble, and stick with it
+    \item \ldots\ unless you know what you are doing
+  \end{itemize}
+\end{frame}
+\themecolor{white}
+
+\begin{frame}[fragile]{Blocks}
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \begin{block}{Standard Blocks}
+        These have a colour coordinated with the theme.
+        {\footnotesize
+        \begin{verbatim}
+\begin{block}{title}
+content...
+\end{block}
+        \end{verbatim}}
+      \end{block}
+    \end{column}
+    \begin{column}{0.7\textwidth}
+      The standard template has blocks with four colours; these can be realised with the
+      \verb|colorblock| environment, which takes three arguments (first optional): font colour
+      (default \verb|ustcblue|), block colour and block title.
+      \small
+      {\footnotesize
+      \begin{verbatim}
+\begin{colorblock}[black]{ustclightgreen}{title}
+content...
+\end{colorblock}
+      \end{verbatim}}
+      The ``official'' colours of colour blocks are:
+      \testcolor{ustclightrose},
+      \testcolor{ustclightgold},
+      \testcolor{ustclightgreen}, and
+      \testcolor{ustclightblue}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Colour blocks: standard colours}
+  \begin{columns}
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ustclightrose}{%
+        \includegraphics[width=\columnwidth]{\ustccolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ustclightgold}{%
+        \includegraphics[width=\columnwidth]{\ustccolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ustclightgreen}{%
+        \includegraphics[width=\columnwidth]{\ustccolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ustclightblue}{%
+        \includegraphics[width=\columnwidth]{\ustccolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Using Colours}
+  \begin{itemize}[<alert@2>]
+    \item You can use colours with the
+      \verb|\textcolor{<color name>}{text}| command
+    \item The colours are defined in \texttt{ustc.sty}:
+      \begin{itemize}
+        \item Primary colours: \testcolor{ustcblue} and its sidekick
+          \testcolor{ustcgrey}
+        \item Greens: \testcolor{ustcgreen} and \testcolor{ustcmint}
+        \item Additional colours: \testcolor{ustcgold},
+          \testcolor{ustcrose}, \testcolor{ustcred},
+          \testcolor{ustcsky}
+          \begin{itemize}
+            \item Each also has a \verb|light| tint for blocks
+          \end{itemize}
+      \end{itemize}
+    \item Do \emph{not} abuse colours: \verb|\emph{}| is usually enough
+    \item Use \verb|\alert{}| to bring the \alert<2->{focus} somewhere
+    \item<2-| alert@2> If you highlight too much, you don't highlight at all!
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t,fragile]{Adding images}
+  \begin{columns}
+    \begin{column}{0.7\textwidth}
+      Adding images works like in normal \LaTeX:
+      \begin{block}{Code for Adding Images}
+        \begin{lstlisting}[language=TeX,numbers=none]
 \usepackage{graphicx}
 % ...
-\includegraphics
-[width=\textwidth]{gallery/img.jpg}\end{lstlisting}
-            \end{block}
-        \end{column}
-        \begin{column}{0.3\textwidth}
-            \vskip5pt\includegraphics[width=\textwidth]{gallery/img.jpg}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-\begin{frame}[fragile]{Splitting in Columns}
-    Splitting the page is easy and common; typically, one side has a picture and the other text:
-    \begin{columns}
-        \begin{column}{0.6\textwidth}
-            This is the first column
-        \end{column}
-        \begin{column}{0.3\textwidth}
-            And this the second
-        \end{column}
-    \end{columns}
-    \begin{block}{Column Code}
-        \begin{lstlisting}[language=TeX]
-\begin{columns}
-    \begin{column}{0.6\textwidth}
-        This is the first column
+\includegraphics[width=\textwidth]
+{gallery/img.jpg}
+        \end{lstlisting}
+      \end{block}
     \end{column}
     \begin{column}{0.3\textwidth}
-        And this the second
+      \includegraphics[width=\textwidth]{gallery/img.jpg}
     \end{column}
-    % There could be more!
-\end{columns}\end{lstlisting}
-    \end{block}
+  \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]
-    \frametitle{Fonts}
-    \begin{itemize}
-        \item The paramount task of fonts is being readable
-        \item There are good ones...
-        \begin{itemize}
-            \item {\textrm{Use serif fonts only with high-definition projectors}}
-            \item {\textsf{Use sans-serif fonts otherwise (or if you simply prefer them)}}
-        \end{itemize}
-        \item ... and not so good ones:
-        \begin{itemize}
-            \item {\texttt{Never use monospace for normal text}}
-            \item {Gothic, calligraphic or weird fonts: should always: be
-                avoided}
-        \end{itemize}
-    \end{itemize}
+\begin{frame}[t,fragile]{Splitting in Columns}
+  Splitting the page is easy and common;
+  typically, one side has a picture and the other text:
+  \begin{columns}
+    \begin{column}{0.6\textwidth}
+      This is the first column
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      And this the second
+    \end{column}
+  \end{columns}
+  \begin{block}{Column Code}
+    \begin{lstlisting}[language=TeX,numbers=none]
+\begin{columns}
+  \begin{column}{0.6\textwidth}
+    This is the first column
+  \end{column}
+  \begin{column}{0.3\textwidth}
+    And this the second
+  \end{column}
+  % There could be more!
+\end{columns}
+    \end{lstlisting}
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{A three-line table}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.35\textwidth}
+      \begin{tabular}{@{}lr@{}}
+        \toprule Method & Score \\ \midrule
+        Baseline & 72 \\
+        Updated & 81 \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \begin{lstlisting}[language=TeX,numbers=none]
+\begin{tabular}{@{}lr@{}}
+  \toprule Method & Score \\ \midrule
+  Baseline & 72 \\
+  Updated & 81 \\ \bottomrule
+\end{tabular}
+      \end{lstlisting}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Layouts}
+\subsection{Navigation pages}
+\begin{frame}[fragile]{Automatic navigation pages}
+  Write these commands between frames:
+  \begin{lstlisting}[language=TeX,numbers=none]
+\section{Layouts}
+\subsection{Navigation pages}
+  \end{lstlisting}
+  The first generates the outline with the current section highlighted.
+  The second generates the numbered divider you just saw.
+\end{frame}
+
+\begin{frame}[fragile]{Divider slides}
+  \framesubtitle{Previously called Section titles, even previously Chapters}
+  \begin{itemize}
+    \item When splitting up a very long presentation
+    \item You must specify a gradient, a title, and may add an image
+    \item The ``official'' colour pairs are:
+      \begin{itemize}
+        \item \testcolor{ustcdeep} and \testcolor{ustclight}
+        \item \testcolor{ustcblue} and \testcolor{ustcmint}
+        \item \testcolor{ustcgreen} and \testcolor{ustcgold}
+        \item \testcolor{ustcmint} and \testcolor{ustclightblue}
+      \end{itemize}
+    \item Usage: \verb|\divider[image]{colour 1}{colour 2}{Title}|
+    \item If you have a particularly light colour (like the last pair above),
+      remember to use the \verb|white| theme
+  \end{itemize}
+\end{frame}
+
+\themecolor{blue}
+\divider{ustcdeep}{ustclight}{Divider Page Example}
+\themecolor{white}
+\divider[gallery/img.jpg]{ustclightblue}{ustcgrey}{Divider Page Example with figure and theme swap}
+
+\begin{frame}[fragile]{Statement slides}
+  \begin{itemize}
+    \item Implemented as an environment; you can specify:
+      \begin{itemize}
+        \item Colour gradients with \texttt{left} and \texttt{right}
+        \item A background image with \texttt{image}; it will be centred unless
+          you pass \texttt{fullscreen}
+        \item The \emph{absolute} position of the title with \texttt{titlex}
+          and \texttt{titley}
+        \item The \emph{relative} position and width of the text body with
+          \texttt{bodyx}, \texttt{bodyy} and \texttt{bodyw}
+      \end{itemize}
+    \item The text body is right below the title and indented, unless overridden.
+  \end{itemize}
+  \begin{block}{Example using a lot of options (next slide)}
+    \begin{verbatim}
+\begin{statement}[titlex=0.6\paperwidth,
+    titley=0.5\paperheight, bodyy=1ex,
+    bodyw=0.25\paperwidth, image=..., fullscreen]
+  {A bold claim}
+  Supporting text here.
+\end{statement}
+    \end{verbatim}
+  \end{block}
+\end{frame}
+
+\begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
+  bodyy=1ex, bodyw=0.25\paperwidth,
+  image=gallery/img.jpg, fullscreen]{A bold claim}
+  Supporting text here.
+\end{statement}
+
+\themecolor{white}
+\begin{statement}[left=ustclightblue, right=ustcgrey]{Another example}
+  Default text positions, white theme, light colour gradient.
+\end{statement}
+
+\section{Look}
+
+\begin{frame}[fragile]{Cover variants}
+  The next two pages use these commands before \verb|\maketitle|:
+  \begin{lstlisting}[language=TeX,numbers=none]
+\titleimage{gallery/img.jpg}            % right-hand image
+\titleimage*{src/USTC/background.png}   % full-page image
+  \end{lstlisting}
+  Choose one, or omit both for the default USTC cover.
+\end{frame}
+{\title{Side image}\subtitle{}\titleimage{gallery/img.jpg}\maketitle}
+{\title{Full-page image}\subtitle{}\titleimage*{src/USTC/background.png}\maketitle}
+
+\begin{frame}[fragile]{Language and typography options}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\usepackage[en,compact]{ustc} % English, smaller body, Outline
+\usepackage[zh,compact]{ustc} % Chinese, XeLaTeX, Outline
+\usepackage[en]{ustc}         % regular size, Table of Contents
+\usepackage[zh]{ustc}         % regular size, Chinese headings
+  \end{lstlisting}
+  Choose one line in the preamble. Both languages use the bilingual wordmark.
+\end{frame}
+
+\begin{frame}[fragile]{Text helpers}
+  \ustclabel{EXAMPLE}
+  \begin{tabular}{@{}lll@{}}
+    & Current link colour & Green accent \\ \midrule
+    Bold & \ctextbf{ctextbf} & \btextbf{btextbf} \\
+    Slanted & \ctextsl{ctextsl} & \btextsl{btextsl} \\
+    Emphasis & \cemph{cemph} & \bemph{bemph} \\
+    Monospace & \ctexttt{ctexttt} & \btexttt{btexttt}
+  \end{tabular}
+  \ustccaption{Use the displayed name as a command, e.g. \texttt{\string\ctextbf\{Result\}}.}
+  \medskip
+  \tbf{tag} from \verb|\tbf{tag}|; \bhref{https://www.ustc.edu.cn}{USTC} from
+  \verb|\bhref{url}{text}| or \verb|\hrefcol{url}{text}|.
+\end{frame}
+
+{\themecolor{colorbg}
+\begin{frame}[fragile]{Solid background and centred statement}
+  \centerstate{One message in a centred column.}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\themecolor{colorbg}
+% Inside the frame:
+\centerstate{One message in a centred column.}
+  \end{lstlisting}
+\end{frame}
+}
+
+\begin{frame}[fragile]{Block variants}
+  \begin{alertblock}{Attention}
+    Use \verb|\begin{alertblock}{Attention}| for a warning.
+  \end{alertblock}
+  \begin{exampleblock}{Example}
+    Use \verb|\begin{exampleblock}{Example}| for a worked example.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[fragile]{Fonts}
+  \begin{itemize}
+    \item The theme uses Libertinus (Sans/Serif) instead of the default
+      Computer Modern faces
+      \begin{itemize}
+        \item Replace the font block in \texttt{ustc.sty} to change it
+        \item Use \verb|fontspec| with Xe\LaTeX\ if you \emph{really} want
+          another font
+      \end{itemize}
+    \item The paramount task of fonts is being readable
+    \item There are good ones\ldots
+      \begin{itemize}
+        \item {\textrm{Use serif fonts only with high-definition projectors}}
+        \item {\textsf{Use sans-serif fonts otherwise (or if you simply prefer them)}}
+      \end{itemize}
+    \item \ldots and not so good ones:
+      \begin{itemize}
+        \item {\texttt{Never use monospace for normal text}}
+        \item {Gothic, calligraphic or weird fonts: should always be avoided}
+      \end{itemize}
+  \end{itemize}
 \end{frame}
 
 \begin{frame}[fragile]{Look}
-    \begin{itemize}
-        \item To change the colour of the title dash, give one of the class options \texttt{cyandash} (default), \texttt{greendash}, \texttt{magentadash}, \texttt{yellowdash}, or \texttt{nodash}.
-        \item To change between the light and dark themes, give the class options \texttt{light} (default) or \texttt{dark}. It is not possible to switch theme for one slide because of the design of Beamer---and it's probably a good thing.
-        \item To insert a final slide, use \verb|\backmatter|.
-        \item The aspect ratio defaults to 16:9, but you can change it to 4:3 for old projectors by passing the class option \texttt{aspectratio=43}; any other values accepted by Beamer are also possible.
-    \end{itemize}
+  \begin{itemize}
+    \item To insert a final slide with the university motto, use
+      \verb|\backmatter|
+      \begin{itemize}
+        \item You can change the motto with \verb|\setmotto|
+      \end{itemize}
+    \item The aspect ratio is fixed to 16:9 by \texttt{ustc.sty}
+      \begin{itemize}
+        \item The \texttt{aspectratio} argument to the \texttt{beamer} class
+          is overridden by the theme
+        \item If you \emph{really} know what you are doing, look for the
+          \texttt{geometry} call in the theme
+      \end{itemize}
+    \item Whitespace, block colours and spacing are controlled in
+      \texttt{ustc.sty}, not in this document
+  \end{itemize}
 \end{frame}
-
-\section{Summary}
 
 \begin{frame}
-    \frametitle{Good Luck!}
-    \begin{itemize}
-        \item Enough for an introduction! You should know enough by now
-        \item If you have corrections or suggestions, \bhref{mailto:federico.zenith@sintef.no}{send them to me!}
-    \end{itemize}
+  \frametitle{Good Luck!}
+  \begin{itemize}
+    \item Enough for an introduction! You should know enough by now
+    \item If you have corrections or suggestions,
+      \hrefcol{mailto:your.name@ustc.edu.cn}{send them to me!}
+  \end{itemize}
 \end{frame}
 
-\begin{frame}
-    \begin{block}{block}
-        block
-    \end{block}
-    \begin{exampleblock}{example}
-        example
-    \end{exampleblock}
-    \begin{alertblock}{alert}
-        alert
-    \end{alertblock}
-\end{frame}
-
+\begin{frame}[fragile]{Closing pages}
+  The next two pages are produced outside a frame:
+  \begin{lstlisting}[language=TeX,numbers=none]
 \QApage
+\setmotto{Red and expert, unity of theory and practice}
+\backmatter
+  \end{lstlisting}
+  Use either ending on its own, or both in sequence.
+\end{frame}
+\QApage
+
+\setmotto{Red and expert, unity of theory and practice}
+\backmatter
 
 \end{document}

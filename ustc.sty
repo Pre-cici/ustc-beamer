@@ -1,0 +1,551 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ustc}[2026/11/04 USTC Beamer theme with a SINTEF-style layout]
+% Standalone theme. Load with en or zh; add compact for the RL project layout.
+% Typography follows beamerthemesintef.sty; the cover, section overview and
+% Q&A pages keep the USTC background, seal and wordmark artwork.
+
+\newif\ifustczh
+\newif\ifustccompact
+\DeclareOption{en}{\ustczhfalse}
+\DeclareOption{zh}{\ustczhtrue}
+\DeclareOption{compact}{\ustccompacttrue}
+\DeclareOption{ustc}{} % accepted for compatibility with collegebeamer option lists
+\ProcessOptions\relax
+
+% If loaded after collegebeamer[zh], inherit its language choice.
+\makeatletter
+\@ifundefined{collegebeamer@zh}{}{%
+  \ifcollegebeamer@zh\ustczhtrue\fi
+}
+\makeatother
+
+% --- package requirements ---
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{geometry}
+\RequirePackage{amsfonts}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{bm}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{booktabs}
+\RequirePackage{listings}
+\RequirePackage{environ}
+\RequirePackage{keyval}
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{libertinus}
+\else
+  \RequirePackage{fontspec}
+  \setmainfont{LibertinusSerif-Regular.otf}[
+    BoldFont=LibertinusSerif-Bold.otf,
+    ItalicFont=LibertinusSerif-Italic.otf,
+    BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+  \setsansfont{LibertinusSans-Regular.otf}[
+    BoldFont=LibertinusSans-Bold.otf,
+    ItalicFont=LibertinusSans-Italic.otf,
+    BoldItalicFont=LibertinusSans-Italic.otf]
+  \setmonofont{LibertinusMono-Regular.otf}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme[onlymath]{serif}
+\usefonttheme{default}
+
+% --- language strings and Chinese fonts ---
+\newcommand{\tocStr}{Table of Contents}
+\newcommand{\qaStr}{\textsl{Thank you for listening! \\ Your feedback will be highly appreciated!}}
+
+\AtEndOfPackage{%
+  \ifustczh
+    \RequirePackage{xeCJK}%
+    \IfFontExistsTF{Songti SC}{%
+      \setCJKmainfont[BoldFont={Songti SC Bold}]{Songti SC}%
+    }{%
+      \IfFontExistsTF{SimSun}{%
+        \setCJKmainfont[AutoFakeBold=true]{SimSun}%
+      }{%
+        \IfFontExistsTF{Noto Serif CJK SC}{%
+          \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
+        }{}%
+      }%
+    }%
+    \renewcommand{\tocStr}{目录}%
+    \renewcommand{\qaStr}{\textbf{感谢您的聆听和反馈}}%
+    \ifxetex\else
+      \PackageError{ustc}{请使用 XeLaTeX 编译中文模板！}{}%
+    \fi
+  \fi
+  \ifustccompact
+    \renewcommand{\tocStr}{Outline}%
+  \fi
+}
+
+% --- palette ---
+\definecolor{ustcblue}{RGB}{37,74,165}     % USTC primary blue
+\definecolor{ustcdeep}{RGB}{8,22,66}       % gradient start
+\definecolor{ustclight}{RGB}{52,104,196}   % gradient end
+\definecolor{ustcgrey}{RGB}{235,235,230}   % warm grey panels
+\definecolor{ustclink}{RGB}{153,213,255}   % links on dark pages
+\definecolor{ustcmint}{RGB}{90,237,179}    % SINTEF-style green accent
+\definecolor{ustcgold}{RGB}{244,221,150}   % warm highlight
+\definecolor{ustcrose}{RGB}{235,160,155}   % alerted text on dark pages
+\definecolor{ustcred}{RGB}{190,60,55}      % alerts and alert blocks
+\definecolor{ustcgreen}{RGB}{20,185,120}   % SINTEF-style green accent
+\colorlet{ustcsky}{ustclink}               % light blue accent
+\colorlet{maincolor}{ustcblue}
+
+% Tints used by colour blocks and statement pages.
+\colorlet{ustclighterblue}{ustcblue!10!white}
+\colorlet{ustclightblue}{ustcblue!22!white}
+\colorlet{ustclightgreen}{ustcgreen!25!white}
+\colorlet{ustclightgold}{ustcgold!45!white}
+\colorlet{ustclightrose}{ustcrose!45!white}
+
+% Text used inside white content frames (default).
+\colorlet{ustcink}{ustcblue}
+\colorlet{ustcmuted}{ustcblue!60}
+\definecolor{ustcrule}{RGB}{216,214,208}
+\colorlet{ustclinkcurrent}{ustcblue}
+
+% --- forced 16:9 canvas ---
+\geometry{paperwidth=16cm,paperheight=9cm}
+
+% --- artwork ---
+\newcommand{\ustcbackgroundPath}{src/USTC/background.png}
+\newcommand{\ustccolorlogoPath}{src/USTC/color-logo.pdf}
+\newcommand{\ustctranslogoPath}{src/USTC/trans-logo.pdf}
+\newcommand{\ustcnameblue}{src/USTC/ustc-name-blue.pdf}
+\newcommand{\ustcnamewhite}{src/USTC/ustc-name-white.pdf}
+
+\pgfdeclareimage[width=0.09\paperwidth]{colorlogo}{\ustccolorlogoPath}
+\pgfdeclareimage[width=0.09\paperwidth]{translogo}{\ustctranslogoPath}
+\pgfdeclareimage[width=0.061\paperwidth]{colorlogosmall}{\ustccolorlogoPath}
+\pgfdeclareimage[width=0.061\paperwidth]{translogosmall}{\ustctranslogoPath}
+
+% Seal + wordmark, used on the cover and the Q&A page.
+\newcommand{\ustcbrandheadline}[2]{%
+  \hspace{0.06\textwidth}%
+  \pgfuseimage{#2}%
+  \hspace{0.60cm}%
+  \includegraphics[width=4.4cm]{#1}%
+}
+
+% --- background canvas ---
+\newcommand{\CanvasShade}[2]{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \shade[left color=#1, right color=#2, shading angle=45]
+      (0,0) rectangle (\paperwidth,\paperheight);
+  \end{tikzpicture}%
+}
+
+% --- theme switching ---
+% white  : light content pages (default, SINTEF white theme)
+% blue   : gradient content pages (SINTEF blue theme)
+% colorbg: solid USTC blue pages for the overview and Q&A artwork
+\newcommand{\themecolor}[1]{%
+  \ifstrequal{#1}{colorbg}{%
+    \setbeamertemplate{background canvas}{%
+      \begin{tikzpicture}
+        \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+        \fill[ustcblue] (0,0) rectangle (\paperwidth,\paperheight);
+      \end{tikzpicture}}%
+    \setbeamercolor{normal text}{fg=white,bg=ustcblue}%
+    \setbeamercolor{structure}{fg=white}%
+    \setbeamercolor{frametitle}{fg=white}%
+    \setbeamercolor{framesubtitle}{fg=white!75}%
+    \setbeamercolor{itemize item}{fg=white}%
+    \setbeamercolor{itemize subitem}{fg=white}%
+    \setbeamercolor{itemize subsubitem}{fg=white}%
+    \setbeamercolor{alerted text}{fg=ustcgold}%
+    \setbeamercolor{block title}{fg=white,bg=ustcblue}%
+    \setbeamercolor{block body}{fg=ustcblue,bg=ustcgrey}%
+    \setbeamercolor{statement title}{fg=white,bg=ustcblue}%
+    \setbeamercolor{statement body}{fg=white,bg=ustcblue}%
+    \colorlet{ustclinkcurrent}{ustclink}%
+    \setbeamertemplate{headline}{%
+      \hfill\pgfuseimage{translogosmall}\hspace*{0.023\textwidth}}%
+  }{%
+    \ifstrequal{#1}{blue}{%
+      \setbeamertemplate{background canvas}{%
+        \CanvasShade{ustcdeep}{ustclight}}%
+      \setbeamercolor{normal text}{fg=white,bg=ustcblue}%
+      \setbeamercolor{structure}{fg=white}%
+      \setbeamercolor{frametitle}{fg=white}%
+      \setbeamercolor{framesubtitle}{fg=white!75}%
+      \setbeamercolor{itemize item}{fg=ustcmint}%
+      \setbeamercolor{itemize subitem}{fg=ustcmint}%
+      \setbeamercolor{itemize subsubitem}{fg=ustcmint}%
+      \setbeamercolor{alerted text}{fg=ustcrose}%
+      \setbeamercolor{block title}{fg=white,bg=ustcblue}%
+      \setbeamercolor{block body}{fg=ustcblue,bg=ustcgrey}%
+      \setbeamercolor{statement title}{fg=white,bg=ustcblue}%
+      \setbeamercolor{statement body}{fg=white,bg=ustcblue}%
+      \colorlet{ustclinkcurrent}{ustclink}%
+      \setbeamertemplate{headline}{%
+        \hfill\pgfuseimage{translogosmall}\hspace*{0.023\textwidth}}%
+    }{%
+      \setbeamertemplate{background canvas}{}%
+      \setbeamercolor{normal text}{fg=ustcblue,bg=white}%
+      \setbeamercolor{structure}{fg=ustcblue}%
+      \setbeamercolor{frametitle}{fg=ustcblue}%
+      \setbeamercolor{framesubtitle}{fg=ustcmuted}%
+      \setbeamercolor{itemize item}{fg=ustcgreen}%
+      \setbeamercolor{itemize subitem}{fg=ustcgreen}%
+      \setbeamercolor{itemize subsubitem}{fg=ustcgreen}%
+      \setbeamercolor{alerted text}{fg=ustcred}%
+      \setbeamercolor{block title}{fg=ustcblue,bg=ustcgrey}%
+      \setbeamercolor{block body}{fg=white,bg=ustcblue}%
+      \setbeamercolor{statement title}{fg=white,bg=ustcblue}%
+      \setbeamercolor{statement body}{fg=ustcblue,bg=ustclightblue}%
+      \colorlet{ustclinkcurrent}{ustcgreen!55!black}%
+      \setbeamertemplate{headline}{%
+        \hfill\pgfuseimage{colorlogosmall}\hspace*{0.023\textwidth}}%
+    }%
+  }%
+  \usebeamercolor[fg]{normal text}% Beamer quirk: refreshes the normal text colour
+}
+
+% --- fonts ---
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\mdseries,size=\footnotesize}
+\setbeamerfont{author}{size=\scriptsize}
+\setbeamerfont{institute}{size=\tiny}
+\setbeamerfont{date}{size=\tiny}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{framesubtitle}{series=\mdseries,size=\small}
+\setbeamerfont{block title}{series=\centering\bfseries}
+
+% RL project typography: keep headings unchanged and shrink body/list text.
+\ifustccompact
+  \setbeamerfont{normal text}{size=\small}
+  \setbeamerfont{itemize/enumerate body}{size=\small}
+  \setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+  % Beamer does not apply the normal-text size to frame bodies by default.
+  \AtBeginEnvironment{beamer@framepauses}{\usebeamerfont{normal text}}
+\fi
+
+% --- frame elements ---
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded]
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textemdash}
+\setbeamertemplate{itemize subsubitem}{\ensuremath{\circ}}
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{frametitle continuation}{}
+
+% No footline: SINTEF-style content pages carry no page numbers.
+\setbeamertemplate{footline}{}
+
+% SINTEF-style frame title: bold title and an optional subtitle.
+%% Plain frames add their own top margin; regular frames sit under the headline.
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \ifbeamer@plainframe\vspace*{0.4cm}\else\vspace*{-2ex}\fi
+  \begin{beamercolorbox}{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\@empty\else
+      \\\usebeamerfont{framesubtitle}\insertframesubtitle
+    \fi
+  \end{beamercolorbox}%
+}
+
+% No automatic section subtitles on content pages: SINTEF shows only the
+% frame title unless \framesubtitle is set explicitly.
+
+% --- blocks: SINTEF white-theme colours (title bar grey, body saturated) ---
+\setbeamercolor{block title alerted}{fg=ustcred,bg=ustcgrey}
+\setbeamercolor{block body alerted}{fg=white,bg=ustcred}
+\setbeamercolor{block title example}{fg=ustcgreen,bg=ustcgrey}
+\setbeamercolor{block body example}{fg=white,bg=ustcgreen}
+
+% --- section overview (kept from the USTC template) ---
+\setbeamertemplate{section in toc}{$\blacktriangleright$~\inserttocsection}
+\setbeamertemplate{subsection in toc}{}
+\setbeamerfont{section in toc}{size=\large}
+
+\AtBeginSection[]{%
+  \begingroup
+  \setbeamertemplate{footline}{}%
+  \themecolor{colorbg}%
+  \begin{frame}{\tocStr}%
+    \tableofcontents[currentsection]%
+  \end{frame}%
+  \endgroup
+}
+
+% Subsection intros become SINTEF-style divider pages.
+\AtBeginSubsection[]{%
+  \begingroup
+  \setbeamertemplate{footline}{}%
+  \themecolor{blue}%
+  \begin{frame}{}%
+    \vspace*{0.8cm}%
+    \begin{minipage}{0.8\textwidth}
+      {\huge\bfseries\thesection.\thesubsection\quad\subsecname\par}
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- title page (kept from the USTC template) ---
+% Optional \titleimage (right half) or \titleimage* (full background).
+\newif\ifustcbgtitle
+\newcommand{\ustctitleimagepath}{}
+\makeatletter
+\newcommand{\titleimage}{\@ifstar{\ustc@BackgroundTitleImage}{\ustc@SideTitleImage}}
+\newcommand{\ustc@SideTitleImage}[1]{%
+  \renewcommand{\ustctitleimagepath}{#1}}
+\newcommand{\ustc@BackgroundTitleImage}[1]{%
+  \ustcbgtitletrue
+  \renewcommand{\ustctitleimagepath}{#1}}
+
+\setbeamertemplate{title page}{%
+  \normalsize
+  \vskip0pt plus 1filll
+  % The artwork occupies the lower right; keep text in the clear left area.
+  \begin{minipage}{0.75\paperwidth}%
+    \raggedright
+    {\usebeamerfont{title}\inserttitle\par}
+    \vskip0.4em
+    \ifx\insertsubtitle\@empty\else
+      {\usebeamerfont{subtitle}\insertsubtitle\par}
+      \vskip0.4em
+    \fi
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+    \vskip0.2em
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+    \vskip0.2em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+    % Keep the title at the same height when the optional subtitle is absent.
+    \ifx\insertsubtitle\@empty
+      {\usebeamerfont{subtitle}\vspace*{\baselineskip}}%
+      \vspace*{0.4em}%
+    \fi
+  \end{minipage}%
+  \vskip2.1cm
+}
+
+\renewcommand{\maketitle}{%
+  \begingroup
+  \setbeamercolor{normal text}{fg=ustcblue,bg=white}%
+  \setbeamercolor{structure}{fg=ustcblue}%
+  \setbeamercolor{title}{fg=ustcblue}%
+  \setbeamercolor{subtitle}{fg=ustcblue}%
+  \setbeamercolor{author}{fg=ustcblue}%
+  \setbeamercolor{institute}{fg=ustcblue}%
+  \setbeamercolor{date}{fg=ustcblue}%
+  \usebeamercolor[fg]{normal text}%
+  \setbeamertemplate{footline}{}%
+  \setbeamertemplate{background canvas}{}%
+  \ifdefempty{\ustctitleimagepath}{%
+    \setbeamertemplate{background}{%
+      \includegraphics[height=\paperheight]{\ustcbackgroundPath}}%
+  }{%
+    \ifustcbgtitle
+      \setbeamertemplate{background}{%
+        \includegraphics[width=\paperwidth,height=\paperheight,
+          keepaspectratio=false]{\ustctitleimagepath}}%
+    \else
+      \setbeamertemplate{background}{%
+        \vbox to \paperheight{%
+          \vfill
+          \hspace*{0.5\paperwidth}%
+          \includegraphics[width=0.375\paperwidth]{\ustctitleimagepath}%
+          \vfill}}%
+    \fi
+  }%
+  \setbeamertemplate{headline}{%
+    \ustcbrandheadline{\ustcnameblue}{colorlogo}}%
+  \begin{frame}%
+    \titlepage%
+  \end{frame}%
+  \endgroup
+}
+
+% --- Q&A page (kept from the USTC template) ---
+\newcommand{\QApage}{%
+  \begingroup
+  \setbeamertemplate{footline}{}%
+  \themecolor{colorbg}%
+  \setbeamertemplate{headline}{%
+    \ustcbrandheadline{\ustcnamewhite}{translogo}}%
+  \begin{frame}{}%
+    \centering
+    \begin{minipage}{\textwidth}%
+      \usebeamercolor[fg]{normal text}%
+      \centering
+      \Huge \[\mathcal Q \& \mathcal A\]
+      \Large \qaStr
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- colour blocks ---
+\newenvironment{colorblock}[3][ustcblue]{%
+  \begingroup
+  \setbeamercolor{block title}{fg=#1,bg=#2}%
+  \setbeamercolor{block body}{fg=#1,bg=#2}%
+  \begin{block}{#3}%
+  }{%
+  \end{block}%
+  \endgroup
+}
+
+% --- divider page: \divider[image]{left colour}{right colour}{title} ---
+\newcommand{\divider}[4][]{%
+  \begingroup
+  \setbeamertemplate{background canvas}{\CanvasShade{#2}{#3}}%
+  \ifstrempty{#1}{}{%
+    \setbeamertemplate{background}{%
+      \vbox to \paperheight{%
+        \vfill
+        \hspace*{0.55\paperwidth}\includegraphics[width=0.35\paperwidth]{#1}%
+        \vfill}}}%
+  \begin{frame}{}%
+    \vspace*{0.8cm}%
+    \begin{minipage}{0.44\paperwidth}
+      \huge\bfseries\raggedright
+      \hyphenpenalty=10000\exhyphenpenalty=10000
+      #4\par
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- statement page ---
+\define@key{statement}{left}{\def\statement@gradleft{#1}}
+\define@key{statement}{right}{\def\statement@gradright{#1}}
+\define@key{statement}{image}{\def\statement@image{#1}}
+\define@key{statement}{fullscreen}[true]{\def\statement@fullscreen{#1}}
+\define@key{statement}{titlex}{\def\statement@titlex{#1}}
+\define@key{statement}{titley}{\def\statement@titley{-#1}}
+\define@key{statement}{bodyx}{\def\statement@bodyx{#1}}
+\define@key{statement}{bodyy}{\def\statement@bodyy{#1}}
+\define@key{statement}{bodyw}{\def\statement@bodyw{#1}}
+
+\NewEnviron{statement}[2][]{%
+  \def\statement@image{}%
+  \def\statement@fullscreen{false}%
+  \def\statement@gradleft{ustcdeep}%
+  \def\statement@gradright{ustclight}%
+  \def\statement@titlex{0.05\paperwidth}%
+  \def\statement@titley{-0.25\paperheight}%
+  \def\statement@bodyx{0.05\paperwidth}%
+  \def\statement@bodyy{0pt}%
+  \def\statement@bodyw{0.4\paperwidth}%
+  \setkeys{statement}{#1}%
+  \begingroup
+  \setbeamertemplate{background canvas}{%
+    \CanvasShade{\statement@gradleft}{\statement@gradright}}%
+  \ifdefempty{\statement@image}{}{%
+    \edef\statement@fullscreen@x{\statement@fullscreen}%
+    \def\@val@fullscreen{true}%
+    \setbeamertemplate{background}{%
+      \ifx\statement@fullscreen@x\@val@fullscreen
+        \includegraphics[width=\paperwidth,height=\paperheight,
+          keepaspectratio=false]{\statement@image}%
+      \else
+        \begin{tikzpicture}
+          \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+          \node[anchor=center] at (0.5\paperwidth,0.5\paperheight) {%
+            \includegraphics[width=0.6\paperwidth,height=0.6\paperheight,
+              keepaspectratio]{\statement@image}};
+        \end{tikzpicture}%
+      \fi}%
+  }%
+  \begin{frame}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=0pt] (statementtitle)
+      at ([xshift=\statement@titlex, yshift=\statement@titley]
+      current page.north west){%
+        \usebeamercolor{statement title}%
+        \setlength{\fboxsep}{0.5em}%
+        \colorbox{bg}{\color{fg}\usebeamerfont{title}#2}%
+      };
+      \node[anchor=north west, inner sep=0pt]
+      at ([xshift=\statement@bodyx, yshift=\statement@bodyy]
+      statementtitle.south west){%
+        \begin{beamercolorbox}[wd=\statement@bodyw, sep=0.5em]{statement body}%
+          \BODY
+        \end{beamercolorbox}%
+      };
+    \end{tikzpicture}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- closing page with the university motto ---
+\newcommand{\ustcmotto}{Red and expert, unity of theory and practice}
+\newcommand{\setmotto}{\renewcommand{\ustcmotto}}
+\newcommand{\backmatter}{%
+  \begingroup
+  \themecolor{colorbg}%
+  \setbeamertemplate{footline}{%
+    \begin{center}
+      \scriptsize \scshape ustc.edu.cn
+    \end{center}
+    \vspace*{1em}}%
+  \begin{frame}[c]%
+    \centering
+    \includegraphics[width=0.1\paperwidth]{\ustctranslogoPath}\\
+    \vspace{1em}
+    \LARGE \ustcmotto
+  \end{frame}%
+  \endgroup
+}
+
+% --- code listings: monochrome so they stay readable on white and blue ---
+\lstdefinestyle{ustcstyle}{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  stringstyle=,
+  numberstyle=\tiny,
+  breakatwhitespace=false,  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  xleftmargin=10pt,
+  xrightmargin=10pt,
+}
+\lstset{style=ustcstyle}
+
+% --- text helpers ---
+\newcommand{\hrefcol}[2]{\textcolor{ustclinkcurrent}{\href{#1}{#2}}}
+\newcommand{\bhref}[2]{\textcolor{ustclinkcurrent}{\href{#1}{#2}}}
+\newcommand{\tbf}[1]{\texttt{\textcolor{ustclinkcurrent}{[#1]}}}
+\newcommand{\centerstate}[1]{%
+  \centering
+  \begin{columns}
+    \begin{column}{0.8\textwidth}
+      #1
+    \end{column}
+  \end{columns}
+}
+\newcommand{\ctextbf}[1]{\textbf{\textcolor{ustclinkcurrent}{#1}}}
+\newcommand{\btextbf}[1]{\textbf{\textcolor{ustcgreen}{#1}}}
+\newcommand{\ctextsl}[1]{\textsl{\textcolor{ustclinkcurrent}{#1}}}
+\newcommand{\btextsl}[1]{\textsl{\textcolor{ustcgreen}{#1}}}
+\newcommand{\cemph}[1]{\emph{\textcolor{ustclinkcurrent}{#1}}}
+\newcommand{\bemph}[1]{\emph{\textcolor{ustcgreen}{#1}}}
+\newcommand{\ctexttt}[1]{\texttt{\textcolor{ustclinkcurrent}{#1}}}
+\newcommand{\btexttt}[1]{\texttt{\textcolor{ustcgreen}{#1}}}
+\newcommand{\ustclabel}[1]{{\ttfamily\scriptsize\color{ustclinkcurrent}#1\par}}
+\newcommand{\ustccaption}[1]{\par\smallskip{\scriptsize\color{ustcmuted}#1\par}}
+
+% Default theme: SINTEF-style white content pages.
+\themecolor{white}
+
+\makeatother
+
+\endinput
