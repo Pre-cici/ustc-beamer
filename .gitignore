@@ -23,3 +23,8 @@ build/
 assets/*
 !src/USTC/*.pdf
 !examples/images/*.pdf
+!assets/ustc-beamer-template.pdf
+!assets/ustc-beamer-template-preview.png
+!assets/ustc-beamer-pages-preview.png
+examples/collegebeamer.sty
+docs/
