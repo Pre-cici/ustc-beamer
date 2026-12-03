@@ -9,7 +9,7 @@
 
 ![三线表、自动目录、分隔页和 Q&A](assets/ustc-beamer-pages-preview.png)
 
-[下载模板 PDF（41 页）](assets/ustc-beamer-template.pdf)
+[模板预览](assets/ustc-beamer-template.pdf)
 
 ## 特性
 
